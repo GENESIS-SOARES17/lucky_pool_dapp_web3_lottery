@@ -1,8 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Trophy, ExternalLink, Crown } from 'lucide-react';
+import { useStore } from '../store/useStore';
 
 const Winners: React.FC = () => {
+  const { nativeSymbol } = useStore();
+  
   const recentWinners = [
     {
       address: '0x742d35Cc6634C0532925a3b844Bc9e7595f3f8a',
@@ -45,10 +48,13 @@ const Winners: React.FC = () => {
     return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
   };
 
+  const getExplorerUrl = (txHash: string) => {
+    return `https://testnet.explorer.neuraprotocol.io/tx/${txHash}`;
+  };
+
   return (
     <section id="winners" className="py-20 px-4">
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -63,11 +69,12 @@ const Winners: React.FC = () => {
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Congratulations to our lucky winners! You could be next.
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
+            <span className="text-xs text-primary">🏆 Network: Neura Testnet</span>
+          </div>
         </motion.div>
 
-        {/* Winners List */}
         <div className="glass rounded-2xl overflow-hidden">
-          {/* Header */}
           <div className="grid grid-cols-12 gap-4 p-4 bg-surface/50 border-b border-white/10 text-sm font-medium text-gray-400">
             <div className="col-span-1">#</div>
             <div className="col-span-3">Winner</div>
@@ -77,7 +84,6 @@ const Winners: React.FC = () => {
             <div className="col-span-1">Tx</div>
           </div>
 
-          {/* Rows */}
           {recentWinners.map((winner, index) => (
             <motion.div
               key={index}
@@ -106,7 +112,7 @@ const Winners: React.FC = () => {
               </div>
               
               <div className="col-span-2">
-                <span className="font-bold gradient-text">{winner.prize} ETH</span>
+                <span className="font-bold gradient-text">{winner.prize} {nativeSymbol}</span>
               </div>
               
               <div className="col-span-2">
@@ -115,10 +121,11 @@ const Winners: React.FC = () => {
               
               <div className="col-span-1">
                 <a
-                  href={`https://etherscan.io/tx/${winner.txHash}`}
+                  href={getExplorerUrl(winner.txHash)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 rounded-lg hover:bg-white/10 transition-colors inline-flex"
+                  title="View on Neura Explorer"
                 >
                   <ExternalLink className="w-4 h-4 text-primary" />
                 </a>
@@ -127,7 +134,6 @@ const Winners: React.FC = () => {
           ))}
         </div>
 
-        {/* Stats */}
         <motion.div
           className="grid md:grid-cols-3 gap-6 mt-8"
           initial={{ opacity: 0, y: 20 }}
@@ -135,15 +141,43 @@ const Winners: React.FC = () => {
           viewport={{ once: true }}
         >
           {[
-            { label: 'Total Paid Out', value: '12,450 ETH' },
+            { label: 'Total Paid Out', value: `12,450 ${nativeSymbol}` },
             { label: 'Total Winners', value: '8,234' },
-            { label: 'Biggest Win', value: '1,250 ETH' },
+            { label: 'Biggest Win', value: `1,250 ${nativeSymbol}` },
           ].map((stat, index) => (
             <div key={stat.label} className="glass-card rounded-xl p-6 text-center">
               <p className="text-3xl font-bold gradient-text mb-1">{stat.value}</p>
               <p className="text-gray-400">{stat.label}</p>
             </div>
           ))}
+        </motion.div>
+
+        <motion.div
+          className="mt-8 p-4 rounded-xl glass-card border border-primary/20"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/30 flex items-center justify-center">
+                <Trophy className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <h4 className="text-white font-semibold">Powered by Neura Testnet</h4>
+                <p className="text-sm text-gray-400">All transactions are on-chain and verifiable</p>
+              </div>
+            </div>
+            <a
+              href="https://testnet.explorer.neuraprotocol.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary font-medium text-sm transition-colors flex items-center gap-2"
+            >
+              <ExternalLink className="w-4 h-4" />
+              Open Explorer
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>

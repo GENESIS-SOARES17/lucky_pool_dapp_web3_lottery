@@ -75,18 +75,15 @@ const HowItWorks: React.FC = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              {/* Connector Line */}
               {index < steps.length - 1 && (
                 <div className="hidden lg:block absolute top-12 left-1/2 w-full h-0.5 bg-gradient-to-r from-primary/50 to-transparent" />
               )}
 
               <div className="glass-card rounded-2xl p-6 text-center relative z-10 h-full">
-                {/* Step Number */}
                 <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-sm">
                   {index + 1}
                 </div>
 
-                {/* Icon */}
                 <motion.div
                   className={`w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center`}
                   whileHover={{ scale: 1.1, rotate: 5 }}

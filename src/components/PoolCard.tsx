@@ -68,7 +68,7 @@ const PoolCard: React.FC<PoolCardProps> = ({ pool, onSelect, index }) => {
           <p className="text-sm text-gray-400 mb-1">Prize Pool</p>
           <div className="flex items-baseline gap-2">
             <span className="text-4xl font-bold gradient-text">{pool.prizePool.toFixed(2)}</span>
-            <span className="text-lg text-gray-400">ETH</span>
+            <span className="text-lg text-gray-400">tNEURA</span>
           </div>
         </div>
 
@@ -79,7 +79,7 @@ const PoolCard: React.FC<PoolCardProps> = ({ pool, onSelect, index }) => {
               <Trophy className="w-4 h-4" />
               <span className="text-xs">Ticket Price</span>
             </div>
-            <p className="text-lg font-semibold text-white">{pool.ticketPrice} ETH</p>
+            <p className="text-lg font-semibold text-white">{pool.ticketPrice} tNEURA</p>
           </div>
           
           <div className="glass rounded-xl p-3">

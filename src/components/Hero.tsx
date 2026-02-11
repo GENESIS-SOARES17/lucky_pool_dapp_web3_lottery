@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, TrendingUp, Users, Shield } from 'lucide-react';
+import { Sparkles, TrendingUp, Users } from 'lucide-react';
 import { useStore } from '../store/useStore';
 
 const Hero: React.FC = () => {
@@ -19,73 +19,155 @@ const Hero: React.FC = () => {
     <section className="relative min-h-screen flex items-center justify-center pt-20 pb-16 px-4">
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
             <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6"
+              className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full glass-card mb-4 md:mb-6 overflow-hidden group"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
+              whileHover={{ scale: 1.02 }}
             >
-              <Shield className="w-4 h-4 text-success" />
-              <span className="text-sm text-gray-300">Provably Fair • On-Chain Randomness</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-green-500/10 to-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              
+              <div className="relative">
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full blur-sm"
+                  animate={{ 
+                    scale: [1, 1.2, 1],
+                    opacity: [0.3, 0.6, 0.3]
+                  }}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
+                <motion.img
+                  src="/logo.png"
+                  alt="Verified"
+                  className="w-3 h-3 md:w-4 md:h-4 relative z-10 object-contain"
+                  animate={{ 
+                    rotate: [0, 5, -5, 0],
+                    scale: [1, 1.1, 1]
+                  }}
+                  transition={{ 
+                    duration: 3, 
+                    repeat: Infinity,
+                    repeatDelay: 1
+                  }}
+                />
+              </div>
+              
+              <motion.span
+                className="text-xs md:text-sm text-gray-300 font-medium relative"
+                initial={{ opacity: 0.8 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
+              >
+                Provably Fair • On-Chain Randomness
+              </motion.span>
+              
+              <div className="absolute -top-1 -right-1 w-2 h-2 bg-green-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute inset-0 animate-ping bg-green-400 rounded-full"></div>
+              </div>
             </motion.div>
 
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            <motion.h1 
+              className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            >
               <span className="text-white">Win Big with</span>
               <br />
-              <span className="gradient-text">Decentralized</span>
+              <motion.span 
+                className="gradient-text inline-block"
+                animate={{ 
+                  backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] 
+                }}
+                transition={{ 
+                  duration: 8, 
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+                style={{ backgroundSize: '300% 300%' }}
+              >
+                Decentralized
+              </motion.span>
               <br />
               <span className="text-white">Lottery</span>
-            </h1>
+            </motion.h1>
 
-            <p className="text-xl text-gray-400 mb-8 max-w-lg">
+            <motion.p 
+              className="text-xl text-gray-400 mb-8 max-w-lg"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+            >
               Join the most transparent and fair lottery on the blockchain. 
               Pick your lucky numbers, buy tickets, and compete for massive prize pools.
-            </p>
+            </motion.p>
 
             <div className="flex flex-wrap gap-4 mb-12">
               <motion.a
                 href="#pools"
-                className="px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold text-lg shadow-lg hover:shadow-primary/30 transition-all duration-300"
+                className="relative overflow-hidden group"
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
-                Enter Pool Now
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl" />
+                <div className="px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold text-lg shadow-lg hover:shadow-primary/30 transition-all duration-300 relative z-10">
+                  Enter Pool Now
+                </div>
               </motion.a>
+              
               <motion.a
                 href="#how-it-works"
-                className="px-8 py-4 rounded-xl glass-card text-white font-semibold text-lg hover:bg-surface-light/50 transition-all duration-300"
+                className="relative overflow-hidden group"
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
-                How It Works
+                <div className="px-8 py-4 rounded-xl glass-card text-white font-semibold text-lg hover:bg-surface-light/50 transition-all duration-300 relative z-10 border border-white/10">
+                  How It Works
+                </div>
               </motion.a>
             </div>
 
-            {/* Stats */}
             <div className="grid grid-cols-3 gap-4">
               {stats.map((stat, index) => (
                 <motion.div
                   key={stat.label}
-                  className="glass-card rounded-xl p-4"
+                  className="glass-card rounded-xl p-4 relative overflow-hidden group"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 + index * 0.1 }}
+                  transition={{ delay: 0.5 + index * 0.1 }}
+                  whileHover={{ y: -5 }}
                 >
-                  <stat.icon className="w-5 h-5 text-primary mb-2" />
-                  <p className="text-2xl font-bold text-white">{stat.value}</p>
-                  <p className="text-xs text-gray-400">{stat.label}</p>
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-secondary/0 to-accent/0 group-hover:from-primary/10 group-hover:via-secondary/10 group-hover:to-accent/10 transition-all duration-500" />
+                  
+                  <motion.div
+                    whileHover={{ scale: 1.2, rotate: 5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <stat.icon className="w-5 h-5 text-primary mb-2 relative z-10" />
+                  </motion.div>
+                  <motion.p 
+                    className="text-2xl font-bold text-white relative z-10"
+                    animate={{ scale: [1, 1.05, 1] }}
+                    transition={{ delay: 1 + index * 0.2, duration: 2, repeat: Infinity }}
+                  >
+                    {stat.value}
+                  </motion.p>
+                  <p className="text-xs text-gray-400 relative z-10">{stat.label}</p>
                 </motion.div>
               ))}
             </div>
           </motion.div>
 
-          {/* Right Content - 3D Lottery Ball Animation */}
           <motion.div
             className="relative flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.8 }}
@@ -93,7 +175,6 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <div className="relative w-80 h-80 md:w-96 md:h-96">
-              {/* Main Lottery Ball */}
               <motion.div
                 className="absolute inset-0 rounded-full bg-gradient-to-br from-primary via-secondary to-accent shadow-2xl"
                 animate={{ 
@@ -108,41 +189,90 @@ const Hero: React.FC = () => {
               >
                 <div className="absolute inset-4 rounded-full bg-gradient-to-br from-white/20 to-transparent" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-8xl font-bold text-white/90 drop-shadow-lg">7</span>
+                  <motion.span 
+                    className="text-8xl font-bold text-white/90 drop-shadow-lg"
+                    animate={{ scale: [1, 1.1, 1] }}
+                    transition={{ duration: 3, repeat: Infinity }}
+                  >
+                    7
+                  </motion.span>
                 </div>
               </motion.div>
 
-              {/* Floating Mini Balls */}
               {[14, 21, 35, 42].map((num, index) => (
                 <motion.div
                   key={num}
-                  className="absolute w-16 h-16 rounded-full bg-gradient-to-br from-surface-light to-surface flex items-center justify-center shadow-xl border border-primary/30"
+                  className="absolute w-16 h-16 rounded-full bg-gradient-to-br from-surface-light to-surface flex items-center justify-center shadow-xl border border-primary/30 z-10"
                   style={{
                     top: `${20 + index * 20}%`,
                     left: index % 2 === 0 ? '-10%' : '90%',
                   }}
                   animate={{
-                    y: [0, -20, 0],
+                    y: [0, -30, 0],
                     rotate: [0, 360],
+                    scale: [1, 1.1, 1],
                   }}
                   transition={{
-                    y: { duration: 3 + index * 0.5, repeat: Infinity, ease: 'easeInOut' },
-                    rotate: { duration: 10 + index * 2, repeat: Infinity, ease: 'linear' },
+                    y: { 
+                      duration: 3 + index * 0.5, 
+                      repeat: Infinity, 
+                      ease: 'easeInOut',
+                      delay: index * 0.2
+                    },
+                    rotate: { 
+                      duration: 10 + index * 2, 
+                      repeat: Infinity, 
+                      ease: 'linear' 
+                    },
+                    scale: { 
+                      duration: 2, 
+                      repeat: Infinity,
+                      delay: index * 0.3
+                    },
                   }}
+                  whileHover={{ scale: 1.3, zIndex: 20 }}
                 >
                   <span className="text-xl font-bold text-white">{num}</span>
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 to-transparent blur-sm" />
                 </motion.div>
               ))}
 
-              {/* Glow Effect */}
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={`particle-${i}`}
+                  className="absolute w-2 h-2 bg-primary/40 rounded-full"
+                  style={{
+                    left: `${Math.random() * 100}%`,
+                    top: `${Math.random() * 100}%`,
+                  }}
+                  animate={{
+                    y: [0, -40, 0],
+                    x: [0, Math.random() * 20 - 10, 0],
+                    opacity: [0, 1, 0],
+                  }}
+                  transition={{
+                    duration: 3 + Math.random() * 2,
+                    repeat: Infinity,
+                    delay: i * 0.3,
+                  }}
+                />
+              ))}
+
               <motion.div
                 className="absolute inset-0 rounded-full"
                 style={{
                   background: 'radial-gradient(circle, rgba(158, 127, 255, 0.4) 0%, transparent 70%)',
                   filter: 'blur(40px)',
                 }}
-                animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                animate={{ 
+                  scale: [1, 1.3, 1], 
+                  opacity: [0.3, 0.6, 0.3] 
+                }}
+                transition={{ 
+                  duration: 4, 
+                  repeat: Infinity, 
+                  ease: 'easeInOut' 
+                }}
               />
             </div>
           </motion.div>

@@ -82,7 +82,7 @@ const Footer: React.FC = () => {
             <span className="text-gray-500 text-sm">Built on</span>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg glass-card">
               <div className="w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-purple-500" />
-              <span className="text-sm text-gray-300">Ethereum</span>
+              <span className="text-sm text-gray-300">Neura Testnet</span>
             </div>
           </div>
         </div>

@@ -10,7 +10,7 @@ interface TicketPurchaseModalProps {
 }
 
 const TicketPurchaseModal: React.FC<TicketPurchaseModalProps> = ({ pool, onClose }) => {
-  const { isConnected, balance, purchaseTicket, isLoading, connectWallet } = useStore();
+  const { isConnected, balance, purchaseTicket, isLoading, connectWallet, nativeSymbol } = useStore();
   const [selectedNumbers, setSelectedNumbers] = useState<number[]>([]);
   const [step, setStep] = useState<'select' | 'confirm' | 'success'>('select');
 
@@ -161,17 +161,17 @@ const TicketPurchaseModal: React.FC<TicketPurchaseModalProps> = ({ pool, onClose
                 <div className="glass-card rounded-xl p-4 mb-6">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-gray-400">Ticket Price</span>
-                    <span className="text-white font-semibold">{pool.ticketPrice} ETH</span>
+                    <span className="text-white font-semibold">{pool.ticketPrice} {nativeSymbol}</span>
                   </div>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-gray-400">Gas Fee (est.)</span>
-                    <span className="text-white font-semibold">~0.002 ETH</span>
+                    <span className="text-white font-semibold">~0.002 {nativeSymbol}</span>
                   </div>
                   <div className="border-t border-white/10 pt-2 mt-2">
                     <div className="flex items-center justify-between">
                       <span className="text-gray-300 font-medium">Total</span>
                       <span className="text-xl font-bold gradient-text">
-                        {(pool.ticketPrice + 0.002).toFixed(3)} ETH
+                        {(pool.ticketPrice + 0.002).toFixed(3)} {nativeSymbol}
                       </span>
                     </div>
                   </div>

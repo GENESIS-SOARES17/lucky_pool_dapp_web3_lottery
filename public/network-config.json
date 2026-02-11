@@ -1,0 +1,45 @@
+{
+  "neuraTestnet": {
+    "chainId": 267,
+    "chainName": "Neura Testnet",
+    "nativeCurrency": {
+      "name": "Neura",
+      "symbol": "tNEURA",
+      "decimals": 18
+    },
+    "rpcUrls": ["https://rpc.ankr.com/neura_testnet"],
+    "blockExplorerUrls": ["https://testnet.explorer.neuraprotocol.io"]
+  },
+  "tokens": [
+    {
+      "symbol": "SOL",
+      "address": "0xaFafC2942bA7f1C47a9E453ea1a55be3C5a55652",
+      "name": "Solana",
+      "decimals": 18
+    },
+    {
+      "symbol": "POL",
+      "address": "0x5Ac7435DC9Ca69C85Bfc09187D2D9BdC5cDEf711",
+      "name": "Polygon",
+      "decimals": 18
+    },
+    {
+      "symbol": "SUI",
+      "address": "0x6a283F60975099f2B361607Faf8CF7a683e3F4e6",
+      "name": "Sui",
+      "decimals": 18
+    },
+    {
+      "symbol": "ztUSD",
+      "address": "0x9423c6C914857e6DaAACe3b585f4640231505128",
+      "name": "ztUSD",
+      "decimals": 18
+    },
+    {
+      "symbol": "WANKR",
+      "address": "0x422F5Eae5fEE0227FB31F149E690a73C4aD02dB8",
+      "name": "Wrapped ANKR",
+      "decimals": 18
+    }
+  ]
+}
